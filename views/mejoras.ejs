@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Mejoras Implementadas</h2>
+        <p class="mt-4 text-xl text-slate-500 dark:text-slate-400">Nuevas funcionalidades añadidas al portal según los requisitos del laboratorio.</p>
+    </div>
+
+    <div class="space-y-12">
+        
+        <!-- Mejora 1: Explicación del Dark Mode -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+            <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                <div class="uppercase tracking-wide text-sm text-brand-500 font-semibold">Mejora UI/UX</div>
+                <h3 class="block mt-1 text-2xl leading-tight font-bold text-black dark:text-white">Modo Oscuro Integrado</h3>
+                <p class="mt-2 text-slate-500 dark:text-slate-300">
+                    Se ha implementado un sistema completo de temas (Claro/Oscuro) utilizando clases de Tailwind y persistencia en JavaScript mediante LocalStorage. 
+                </p>
+                <div class="mt-4 flex items-center gap-4">
+                    <button onclick="toggleDarkMode()" class="text-sm font-medium text-brand-600 hover:text-brand-500 flex items-center gap-2">
+                        <i data-lucide="toggle-left" class="w-4 h-4"></i> Pruébalo ahora pulsando aquí
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 bg-slate-100 dark:bg-slate-900 p-8 flex items-center justify-center">
+                <div class="border-2 border-slate-300 dark:border-slate-700 border-dashed rounded-lg p-4 w-64 text-center">
+                    <span class="text-slate-400 text-sm">Visualización de contraste</span>
+                    <div class="mt-2 h-8 bg-brand-500 rounded w-full"></div>
+                    <div class="mt-2 h-4 bg-slate-300 dark:bg-slate-600 rounded w-3/4 mx-auto"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mejora 2: Dashboard Simulado -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+            <div class="uppercase tracking-wide text-sm text-brand-500 font-semibold mb-2">Mejora de Visualización</div>
+            <h3 class="text-2xl font-bold text-black dark:text-white mb-6">Monitorización de Red en Tiempo Real (Simulación)</h3>
+            
+            <!-- Gráfico Simulado con CSS/HTML -->
+            <div class="relative h-64 w-full bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 p-4 flex items-end justify-between gap-2">
+                <!-- Barras del gráfico -->
+                <div class="w-1/6 bg-brand-200 dark:bg-brand-900 rounded-t-md relative group h-[40%] transition-all duration-500 hover:bg-brand-500">
+                    <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">40%</span>
+                </div>
+                <div class="w-1/6 bg-brand-300 dark:bg-brand-800 rounded-t-md relative group h-[60%] transition-all duration-500 hover:bg-brand-500">
+                    <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">60%</span>
+                </div>
+                <div class="w-1/6 bg-brand-400 dark:bg-brand-700 rounded-t-md relative group h-[35%] transition-all duration-500 hover:bg-brand-500">
+                    <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">35%</span>
+                </div>
+                <div class="w-1/6 bg-brand-500 dark:bg-brand-600 rounded-t-md relative group h-[85%] transition-all duration-500 hover:bg-brand-400">
+                    <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">85%</span>
+                </div>
+                <div class="w-1/6 bg-brand-600 dark:bg-brand-500 rounded-t-md relative group h-[70%] transition-all duration-500 hover:bg-brand-400">
+                    <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">70%</span>
+                </div>
+            </div>
+            <div class="flex justify-between mt-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+                <span>Nodo A</span><span>Nodo B</span><span>Nodo C</span><span>Nodo D</span><span>Nodo E</span>
+            </div>
+        </div>
+
+        <!-- Mejora 3: Formulario Interactivo -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+            <div class="uppercase tracking-wide text-sm text-brand-500 font-semibold mb-2">Mejora de Interacción</div>
+            <h3 class="text-2xl font-bold text-black dark:text-white mb-6">Formulario de Contacto Dinámico</h3>
+            <form onsubmit="event.preventDefault(); alert('Gracias por contactar con Wireless AI. Esto es una demo.');" class="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8">
+                <div>
+                    <label for="first-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nombre</label>
+                    <div class="mt-1">
+                        <input type="text" name="first-name" id="first-name" class="py-3 px-4 block w-full shadow-sm focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md">
+                    </div>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Email Corporativo</label>
+                    <div class="mt-1">
+                        <input type="email" name="email" id="email" class="py-3 px-4 block w-full shadow-sm focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md">
+                    </div>
+                </div>
+                <div class="sm:col-span-2">
+                    <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Consulta Técnica</label>
+                    <div class="mt-1">
+                        <textarea id="message" name="message" rows="3" class="py-3 px-4 block w-full shadow-sm focus:ring-brand-500 focus:border-brand-500 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-md"></textarea>
+                    </div>
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition">
+                        Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<%- include('partials/footer') %>

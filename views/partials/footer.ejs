@@ -1,0 +1,53 @@
+</main> <!-- Fin del contenido principal -->
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 md:flex md:items-center md:justify-between lg:px-8">
+            <div class="flex justify-center space-x-6 md:order-2">
+                <a href="#" class="text-slate-400 hover:text-slate-500">
+                    <span class="sr-only">GitHub</span>
+                    <i data-lucide="github" class="h-6 w-6"></i>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-slate-500">
+                    <span class="sr-only">LinkedIn</span>
+                    <i data-lucide="linkedin" class="h-6 w-6"></i>
+                </a>
+            </div>
+            <div class="mt-8 md:mt-0 md:order-1">
+                <p class="text-center text-base text-slate-400">
+                    &copy; 2025 Wireless AI Solutions. Práctica TARCE - Máster EITE.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts Globales -->
+    <script>
+        // 1. Inicializar iconos
+        lucide.createIcons();
+
+        // 2. Lógica Dark Mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // 3. Resaltar enlace activo en la navegación
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            if(link.getAttribute('href') === currentPath) {
+                link.classList.remove('text-slate-500', 'dark:text-slate-300');
+                link.classList.add('text-brand-600', 'bg-brand-50', 'dark:bg-slate-700'); // Estilo activo
+            }
+        });
+    </script>
+</body>
+</html>

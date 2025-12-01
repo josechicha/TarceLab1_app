@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+
+<div class="py-12 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-base text-brand-600 font-semibold tracking-wide uppercase">Catálogo</h2>
+            <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+                Nuestros Servicios
+            </p>
+            <p class="mt-4 max-w-2xl text-xl text-slate-500 dark:text-slate-400 mx-auto">
+                Soluciones especializadas para operadores de red e infraestructuras críticas.
+            </p>
+        </div>
+
+        <div class="mt-16">
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- Servicio 1 -->
+                <div class="pt-6">
+                    <div class="flow-root bg-slate-50 dark:bg-slate-800 rounded-lg px-6 pb-8 h-full hover:shadow-lg transition duration-300 border border-slate-100 dark:border-slate-700">
+                        <div class="-mt-6">
+                            <div>
+                                <span class="inline-flex items-center justify-center p-3 bg-brand-500 rounded-md shadow-lg">
+                                    <i data-lucide="radio" class="h-6 w-6 text-white"></i>
+                                </span>
+                            </div>
+                            <h3 class="mt-8 text-lg font-medium text-slate-900 dark:text-white tracking-tight">Optimización Espectral Cognitiva</h3>
+                            <p class="mt-5 text-base text-slate-500 dark:text-slate-400">
+                                Uso de <strong>Deep Reinforcement Learning</strong> para la asignación dinámica de espectro, reduciendo interferencias y maximizando el throughput en entornos densos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="pt-6">
+                    <div class="flow-root bg-slate-50 dark:bg-slate-800 rounded-lg px-6 pb-8 h-full hover:shadow-lg transition duration-300 border border-slate-100 dark:border-slate-700">
+                        <div class="-mt-6">
+                            <div>
+                                <span class="inline-flex items-center justify-center p-3 bg-brand-500 rounded-md shadow-lg">
+                                    <i data-lucide="activity" class="h-6 w-6 text-white"></i>
+                                </span>
+                            </div>
+                            <h3 class="mt-8 text-lg font-medium text-slate-900 dark:text-white tracking-tight">Mantenimiento Predictivo 6G</h3>
+                            <p class="mt-5 text-base text-slate-500 dark:text-slate-400">
+                                Algoritmos de serie temporal (LSTM/Transformers) para predecir fallos en estaciones base y antenas MIMO masivas antes de que ocurran.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="pt-6">
+                    <div class="flow-root bg-slate-50 dark:bg-slate-800 rounded-lg px-6 pb-8 h-full hover:shadow-lg transition duration-300 border border-slate-100 dark:border-slate-700">
+                        <div class="-mt-6">
+                            <div>
+                                <span class="inline-flex items-center justify-center p-3 bg-brand-500 rounded-md shadow-lg">
+                                    <i data-lucide="shield-check" class="h-6 w-6 text-white"></i>
+                                </span>
+                            </div>
+                            <h3 class="mt-8 text-lg font-medium text-slate-900 dark:text-white tracking-tight">Seguridad en Capa Física</h3>
+                            <p class="mt-5 text-base text-slate-500 dark:text-slate-400">
+                                Detección de anomalías y ataques de jamming mediante fingerprinting de RF basado en redes neuronales convolucionales (CNN).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Servicio 4 -->
+                 <div class="pt-6">
+                    <div class="flow-root bg-slate-50 dark:bg-slate-800 rounded-lg px-6 pb-8 h-full hover:shadow-lg transition duration-300 border border-slate-100 dark:border-slate-700">
+                        <div class="-mt-6">
+                            <div>
+                                <span class="inline-flex items-center justify-center p-3 bg-brand-500 rounded-md shadow-lg">
+                                    <i data-lucide="wifi" class="h-6 w-6 text-white"></i>
+                                </span>
+                            </div>
+                            <h3 class="mt-8 text-lg font-medium text-slate-900 dark:text-white tracking-tight">Beamforming Inteligente</h3>
+                            <p class="mt-5 text-base text-slate-500 dark:text-slate-400">
+                                Gestión adaptativa de haces utilizando predicción de movilidad de usuarios para garantizar cobertura continua en escenarios de alta velocidad (V2X).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

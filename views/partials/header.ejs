@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" class="light"> <!-- Clase inicial para evitar parpadeos -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Wireless AI Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Script para aplicar tema oscuro inmediatamente antes de pintar el body -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <style>
+        /* Animación suave de entrada */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100 flex flex-col min-h-screen font-sans">
+
+    <!-- Navegación -->
+    <nav class="bg-white dark:bg-slate-800 shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex-shrink-0 flex items-center gap-2 cursor-pointer no-underline">
+                        <i data-lucide="network" class="h-8 w-8 text-brand-600 dark:text-brand-500"></i>
+                        <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Wireless<span class="text-brand-600 dark:text-brand-500">AI</span></span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <!-- Nota: Las clases 'active-nav' se añaden vía JS en el footer -->
+                    <a href="/" class="nav-link text-slate-500 hover:text-brand-600 font-medium px-3 py-2 rounded-md transition hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-slate-700">Inicio</a>
+                    <a href="/servicios" class="nav-link text-slate-500 hover:text-brand-600 font-medium px-3 py-2 rounded-md transition hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-slate-700">Servicios</a>
+                    <a href="/mejoras" class="nav-link text-slate-500 hover:text-brand-600 font-medium px-3 py-2 rounded-md transition hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-slate-700">Mejoras</a>
+                    
+                    <!-- Botón Dark Mode -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Cambiar tema">
+                        <i data-lucide="moon" class="h-5 w-5 hidden dark:block"></i>
+                        <i data-lucide="sun" class="h-5 w-5 block dark:hidden"></i>
+                    </button>
+                </div>
+
+                <!-- Menú Móvil (Botón) -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-slate-500 hover:text-slate-700 dark:text-slate-300">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menú Móvil (Desplegable) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 pb-4">
+            <a href="/" class="block px-4 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Inicio</a>
+            <a href="/servicios" class="block px-4 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Servicios</a>
+            <a href="/mejoras" class="block px-4 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Mejoras</a>
+        </div>
+    </nav>
+
+    <!-- Inicio del contenido principal -->
+    <main class="flex-grow fade-in">
